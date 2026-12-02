@@ -18,10 +18,11 @@ Pick from 8 animal national teams, set your formation, watch or control a 7v7 ma
 
 ## 中文
 
-> **项目来源**
-> 本项目基于 [HappySeeds](https://happyseeds.ai/) 平台上的原创作品
-> [Animal Cup](https://app-ce3abc4512.happyseeds.space/) Remix 后，
-> 使用 **Claude Code** 进行二次开发并开源。
+> **本仓库**
+> 动物足球（Animal Cup）由本团队**独立研发、持续调试、打包并对外发布**。
+> 本仓库是作品的正式源码仓库：Windows 桌面安装包由本仓库的
+> [Releases](https://github.com/zhaosenlin12-creator/animal-world-cup/releases) 统一发布，
+> 开发、调试、版本管理与发版流程全部在这里完成。
 
 ### 🎮 简介
 
@@ -156,9 +157,13 @@ pnpm build
 | `pnpm build:worker` | 构建 Cloudflare Workers 版本 |
 | `pnpm start` | 运行生产构建 |
 
-### 📄 许可证
+### 📄 许可证与致谢
 
 本项目基于 [Apache License 2.0](./LICENSE) 开源。
+
+致谢：本作的初始原型由 [NeoXu954](https://github.com/NeoXu954/animal-world-cup) 原创并首发，
+其后由本团队接手独立开发、调试、打包与发布至本仓库。原作署名与 Apache-2.0
+许可声明完整保留于 [LICENSE](./LICENSE)。
 
 ---
 
@@ -166,10 +171,12 @@ pnpm build
 
 ## English
 
-> **Origin**
-> This project is derived from the original
-> [Animal Cup](https://app-ce3abc4512.happyseeds.space/) on
-> [HappySeeds](https://happyseeds.ai/), remixed and rebuilt with **Claude Code**.
+> **This repository**
+> Animal Cup is independently developed, debugged, packaged and released by
+> our own team. This repository is the official source of the game: the
+> Windows desktop installers are published from its
+> [Releases](https://github.com/zhaosenlin12-creator/animal-world-cup/releases),
+> and the whole development, debugging, versioning and release pipeline lives here.
 
 ### 🎮 Overview
 
@@ -310,6 +317,12 @@ matchmaking, rankings, and server-side anti-cheat are not included.
 | `pnpm build:worker` | Build for Cloudflare Workers |
 | `pnpm start` | Run the production build |
 
-### 📄 License
+### 📄 License and Credits
 
 Released under the [Apache License 2.0](./LICENSE).
+
+Credits: the initial prototype of this game was originally created and released
+by [NeoXu954](https://github.com/NeoXu954/animal-world-cup); our team then took over
+the independent development, debugging, packaging and release work now carried out
+in this repository. The original authorship notice and the Apache-2.0 license
+statement are preserved in full in [LICENSE](./LICENSE).
