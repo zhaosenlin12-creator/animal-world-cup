@@ -116,3 +116,10 @@ pack/parts8/upload-final.json
 pack/.gh-token.bak
 pack/.gh-token
 pack/.*.json
+
+# GitHub Actions 工作流随仓库留存在 pack/ci/assemble-installers.yml。
+# 托管账号当前使用的 OAuth 令牌缺少 workflow 权限，直接推送 .github/workflows/
+# 会被 GitHub 拒绝（refusing to allow an OAuth App to create or update
+# workflow ... without `workflow` scope）。执行 `gh auth refresh -s workflow`
+# 授权后，可再用 `git add -f .github/workflows/assemble-installers.yml` 启用。
+.github/workflows/

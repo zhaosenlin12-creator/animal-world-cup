@@ -157,6 +157,25 @@ pnpm build
 | `pnpm build:worker` | 构建 Cloudflare Workers 版本 |
 | `pnpm start` | 运行生产构建 |
 
+### 📦 打包与发布（Windows 桌面版）
+
+桌面安装包的「构建 → 组装 → 打包 → 上传 → 校验」全流程都在 `pack/` 目录里：
+
+| 脚本 | 说明 |
+| --- | --- |
+| `pack/assemble.mjs` | 把 standalone Next 构建产物与局域网 / 公网中继组装成 electron-builder 载荷 |
+| `pack/package.mjs` | 调用 electron-builder 产出 NSIS 安装包与免安装版 exe |
+| `pack/make-icon.mjs` | 生成多尺寸 Windows `.ico`，保证任务栏在各缩放比例下都清晰 |
+| `pack/prepare-tools.mjs` | 在没有符号链接权限的 Windows 上准备 electron-builder 依赖 |
+| `pack/verify.mjs` | 启动打包出的 exe，验证内置服务与游戏可正常访问 |
+| `pack/upload-full.cjs`、`pack/serial-upload.cjs` | 单连接串行上传完整安装包到 Release，并以服务端状态与大小为准判定成功 |
+| `pack/verify-release.cjs` | 双层校验 Release 资产的服务端摘要与大小 |
+| `pack/gen-notes.cjs` | 生成 Release 说明与 SHA-256 校验值 |
+
+云端重组安装包的 GitHub Actions 工作流保存在 `pack/ci/assemble-installers.yml`。
+把它复制到 `.github/workflows/assemble-installers.yml` 即可启用；
+若用 GitHub CLI 推送该文件，需要先执行 `gh auth refresh -s workflow` 授予工作流写入权限。
+
 ### 📄 许可证与致谢
 
 本项目基于 [Apache License 2.0](./LICENSE) 开源。
@@ -316,6 +335,27 @@ matchmaking, rankings, and server-side anti-cheat are not included.
 | `pnpm build` | Production build |
 | `pnpm build:worker` | Build for Cloudflare Workers |
 | `pnpm start` | Run the production build |
+
+### 📦 Packaging and release (Windows desktop)
+
+The whole "build → assemble → package → upload → verify" pipeline for the
+desktop installer lives in `pack/`:
+
+| Script | Purpose |
+| --- | --- |
+| `pack/assemble.mjs` | Turn the standalone Next build plus the LAN / online relays into an electron-builder payload |
+| `pack/package.mjs` | Run electron-builder to produce the NSIS installer and the portable exe |
+| `pack/make-icon.mjs` | Build a multi-size Windows `.ico` that stays crisp at every UI scale |
+| `pack/prepare-tools.mjs` | Prepare the electron-builder dependencies on Windows without symlink privileges |
+| `pack/verify.mjs` | Boot the built exe and verify the bundled services and the game |
+| `pack/upload-full.cjs`, `pack/serial-upload.cjs` | Upload the full installers to the Release over a single serial connection, treating server-side state and size as the only success signal |
+| `pack/verify-release.cjs` | Two-layer verification of the Release asset digests and sizes |
+| `pack/gen-notes.cjs` | Generate the release notes and SHA-256 checksums |
+
+The GitHub Actions workflow that reassembles the installers in the cloud is kept
+at `pack/ci/assemble-installers.yml`. Copy it to
+`.github/workflows/assemble-installers.yml` to enable it; pushing that file with
+the GitHub CLI requires `gh auth refresh -s workflow` first.
 
 ### 📄 License and Credits
 
